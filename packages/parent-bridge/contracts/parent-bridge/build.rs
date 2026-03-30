@@ -21,8 +21,8 @@ fn main() {
 
 fn write_code_hash(name: &str, mut out_file: &mut BufWriter<File>) {
 
-    // TODO - make this work both for debug and release
-    let path = format!("../../build/debug/{}", name);
+    let profile = std::env::var("PROFILE").unwrap_or_else(|_| "debug".to_string());
+    let path = format!("../../build/{}/{}", profile, name);
 
     let mut buf = [0u8; BUF_SIZE];
 
